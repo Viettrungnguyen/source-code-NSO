@@ -15,6 +15,10 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -35,7 +39,7 @@ public class NinjaSchool extends WindowAdapter implements ActionListener {
             is.read(data);
             ImageIcon img = new ImageIcon(data);
             frame.setIconImage(img.getImage());
-            frame.setSize(200, 350);
+            frame.setSize(200, 380);
             frame.setBackground(Color.BLACK);
             frame.setResizable(false);
             frame.addWindowListener(this);
@@ -74,6 +78,11 @@ public class NinjaSchool extends WindowAdapter implements ActionListener {
             b7.setActionCommand("buff99");
             b7.addActionListener(this);
             frame.add(b7);
+            Button b8 = new Button("Create New User");
+            b8.setBounds(30, 340, 140, 30);
+            b8.setActionCommand("createUser99");
+            b8.addActionListener(this);
+            frame.add(b8);
             frame.setLocationRelativeTo(null);
             frame.setLayout(null);
             frame.setVisible(true);
@@ -236,6 +245,49 @@ public class NinjaSchool extends WindowAdapter implements ActionListener {
         }
         if (e.getActionCommand().equals("buff99")) {
             JFrameSendItem.run();
+        }
+        if (e.getActionCommand().equals("createUser99")) {
+            JPanel panel = new JPanel(new GridLayout(2, 2));
+            panel.add(new JLabel("Username:"));
+            JTextField usernameField = new JTextField();
+            panel.add(usernameField);
+            panel.add(new JLabel("Password:"));
+            JPasswordField passwordField = new JPasswordField();
+            panel.add(passwordField);
+            int result = JOptionPane.showConfirmDialog(frame, panel, "Create New User", JOptionPane.OK_CANCEL_OPTION);
+            if (result == JOptionPane.OK_OPTION) {
+                String username = usernameField.getText().trim();
+                String password = new String(passwordField.getPassword()).trim();
+                if (!username.isEmpty() && !password.isEmpty()) {
+                    try {
+                        Connection conn = DbManager.getInstance().getConnection(DbManager.CREATE_CHAR);
+                        PreparedStatement stmt = conn
+                                .prepareStatement("SELECT id FROM `users` WHERE `username` = ? LIMIT 1;");
+                        stmt.setString(1, username);
+                        ResultSet rs = stmt.executeQuery();
+                        if (rs.next()) {
+                            JOptionPane.showMessageDialog(frame, "User already exists!");
+                        } else {
+                            PreparedStatement stmt2 = conn.prepareStatement(
+                                    "INSERT INTO `users`(`username`, `password`, `online`, `luong`, `level`) VALUES (?, ?, 0, 0, 'admin');");
+                            stmt2.setString(1, username);
+                            stmt2.setString(2, password);
+                            stmt2.executeUpdate();
+                            stmt2.close();
+                            JOptionPane.showMessageDialog(frame, "User created successfully!");
+                            Log.info("Created new user: " + username);
+                        }
+                        rs.close();
+                        stmt.close();
+                        conn.close();
+                    } catch (SQLException ex) {
+                        ex.printStackTrace();
+                        JOptionPane.showMessageDialog(frame, "Error creating user!");
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(frame, "Username and password cannot be empty!");
+                }
+            }
         }
     }
 

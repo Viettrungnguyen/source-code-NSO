@@ -34,14 +34,17 @@ import java.util.stream.Collectors;
  */
 public class NinjaUtils {
 
-    public static final int[] percentThangNguong = new int[]{70, 60, 55, 50, 35, 17, 10, 7, 5, 5};
-    public static final int[] xuThangNguong = new int[]{3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000, 11000000, 12000000};
-    public static final int[] luongThangNguong = new int[]{375, 500, 750, 1500, 3000, 5000, 7500, 10000, 11000, 12000};
-    public static final int[] percentThangCap = new int[]{70, 60, 55, 50, 35, 17, 10, 7, 5, 5};
-    public static final int[] xuThangCap = new int[]{3000000, 4000000, 6000000, 8000000, 10000000, 11000000, 13000000, 15000000, 17000000, 20000000};
-    public static final int[] luongThangCap = new int[]{100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
+    public static final int[] percentThangNguong = new int[] { 70, 60, 55, 50, 35, 17, 10, 7, 5, 5 };
+    public static final int[] xuThangNguong = new int[] { 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000,
+            10000000, 11000000, 12000000 };
+    public static final int[] luongThangNguong = new int[] { 375, 500, 750, 1500, 3000, 5000, 7500, 10000, 11000,
+            12000 };
+    public static final int[] percentThangCap = new int[] { 70, 60, 55, 50, 35, 17, 10, 7, 5, 5 };
+    public static final int[] xuThangCap = new int[] { 3000000, 4000000, 6000000, 8000000, 10000000, 11000000, 13000000,
+            15000000, 17000000, 20000000 };
+    public static final int[] luongThangCap = new int[] { 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000 };
     private static final Random rand = new Random();
-    private static final NumberFormat numberFormat = NumberFormat.getInstance(new Locale("vi"));
+    private static final NumberFormat numberFormat = NumberFormat.getInstance(Locale.forLanguageTag("vi"));
     private static final DateFormat dateFormatWeek = new SimpleDateFormat("yyyy-MM-ww");
 
     public static int nextInt(int max) {
@@ -66,14 +69,14 @@ public class NinjaUtils {
         return isLunarCalendar(15, 8);
     }
 
-   // đã chỉnh
-//    public static String getCurrency(long number) {
-//        try {
-//            return numberFormat.format(number);
-//        } catch (NullPointerException e) {
-//            return "0";
-//        }
-//    }
+    // đã chỉnh
+    // public static String getCurrency(long number) {
+    // try {
+    // return numberFormat.format(number);
+    // } catch (NullPointerException e) {
+    // return "0";
+    // }
+    // }
     public static String getCurrency(long number) {
         try {
             if (numberFormat != null) {
@@ -85,7 +88,6 @@ public class NinjaUtils {
             return "0";
         }
     }
-
 
     public static boolean CheckString(final String str, final String regex) {
         return Pattern.compile(regex).matcher(str).find();
@@ -221,7 +223,7 @@ public class NinjaUtils {
                 break;
             }
         }
-        return new short[]{x, y};
+        return new short[] { x, y };
     }
 
     public static long sum(int... numbers) {
@@ -472,13 +474,13 @@ public class NinjaUtils {
         int hours = minutes / 60;
         int day = hours / 24;
         if (day > 0) {
-            return day + " ngày " + hours % 24  + " giờ " + minutes % 60 + " phút";
+            return day + " ngày " + hours % 24 + " giờ " + minutes % 60 + " phút";
         } else if (hours > 0) {
-            return hours % 24  + " giờ " + minutes % 60 + " phút";
+            return hours % 24 + " giờ " + minutes % 60 + " phút";
         } else if (minutes > 0) {
-            return minutes %  60  + " phút " + seconds % 60 + " giây";
+            return minutes % 60 + " phút " + seconds % 60 + " giây";
         } else {
-            return seconds % 60  + " giây";
+            return seconds % 60 + " giây";
         }
     }
 
@@ -512,7 +514,7 @@ public class NinjaUtils {
                 .sorted(new Comparator<java.util.Map.Entry<String, Integer>>() {
                     @Override
                     public int compare(java.util.Map.Entry<String, Integer> o1,
-                                       java.util.Map.Entry<String, Integer> o2) {
+                            java.util.Map.Entry<String, Integer> o2) {
                         if (order) {
                             return o1.getValue().compareTo(o2.getValue());
                         } else {

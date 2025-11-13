@@ -30,11 +30,11 @@ public class ServerManager {
     private static ReadWriteLock lockUser = new ReentrantReadWriteLock();
 
     public static List<Char> getChars() {
-        return (List<Char>) chars.clone();
+        return new ArrayList<>(chars);
     }
 
     public static List<User> getUsers() {
-        return (List<User>) users.clone();
+        return new ArrayList<>(users);
     }
 
     public static int getNumberOnline() {
@@ -125,9 +125,9 @@ public class ServerManager {
         lockChar.readLock().lock();
         try {
             for (Char _char : chars) {
-//                if(_char.user.SVIP){
-//                    name = "[SVIP] "+name;
-//                }
+                // if(_char.user.SVIP){
+                // name = "[SVIP] "+name;
+                // }
                 if (_char != null && !_char.isCleaned && _char.name.equals(name)) {
                     if (_char.clone != null && !_char.clone.isNhanBan) {
                         return _char.clone;

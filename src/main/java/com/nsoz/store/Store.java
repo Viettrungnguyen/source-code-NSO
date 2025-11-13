@@ -150,7 +150,7 @@ public class Store {
         history.setPrice((int) giaXu, (int) giaYen, (int) giaLuong);
         history.setBefore(p.coin, p.user.gold, p.yen);
         if (Event.isVietnameseWomensDay() || Event.isInternationalWomensDay()) {
-            int point = (int) ((giaLuong / 10)); //(giaXu / 1000000) + 
+            int point = (int) ((giaLuong / 10)); // (giaXu / 1000000) +
             if (point > 0) {
                 p.getEventPoint().addPoint(EventPoint.DIEM_TIEU_XAI, point);
                 p.serverMessage(String.format("Bạn nhận được %s điểm tiêu xài.", NinjaUtils.getCurrency(point)));
@@ -174,7 +174,7 @@ public class Store {
             n = 1;
         }
         for (int i = 0; i < n; i++) {
-            Item newItem = newItem = Converter.getInstance().toItem(item, Converter.RANDOM_OPTION);
+            Item newItem = Converter.getInstance().toItem(item, Converter.RANDOM_OPTION);
             if (template.isUpToUp) {
                 newItem.setQuantity(quantity);
             } else {

@@ -59,7 +59,8 @@ public class ThienDiaData {
     public void updateData() {
         try {
             synchronized (rankings) {
-                PreparedStatement ps = DbManager.getInstance().getConnection(DbManager.SERVER).prepareStatement("UPDATE `ranking_list` SET `match_id`=?,`rank_at`=? WHERE `id` = ?");
+                PreparedStatement ps = DbManager.getInstance().getConnection(DbManager.SERVER)
+                        .prepareStatement("UPDATE `ranking_list` SET `match_id`=?,`rank_at`=? WHERE `id` = ?");
                 for (Ranking ranking : rankings) {
                     ps.setInt(1, getId());
                     ps.setInt(2, ranking.getRanked());
@@ -77,7 +78,8 @@ public class ThienDiaData {
     public void load() {
         try {
             this.rankings.clear();
-            PreparedStatement ps = DbManager.getInstance().getConnection(DbManager.SERVER).prepareStatement("SELECT ranking_list.id, players.id as player_id, players.name, ranking_list.rank_at FROM `ranking_list` INNER JOIN `players` ON `ranking_list`.`player_id` = `players`.`id` WHERE ranking_list.match_id = ? AND ranking_list.rank_at != -1 AND ranking_list.server_id = ? ORDER BY ranking_list.rank_at ASC LIMIT 1000;");
+            PreparedStatement ps = DbManager.getInstance().getConnection(DbManager.SERVER).prepareStatement(
+                    "SELECT ranking_list.id, players.id as player_id, players.name, ranking_list.rank_at FROM `ranking_list` INNER JOIN `players` ON `ranking_list`.`player_id` = `players`.`id` WHERE ranking_list.match_id = ? AND ranking_list.rank_at != -1 AND ranking_list.server_id = ? ORDER BY ranking_list.rank_at ASC LIMIT 1000;");
             ps.setInt(1, this.id);
             ps.setInt(2, Config.getInstance().getServerID());
             ResultSet rs = ps.executeQuery();
@@ -112,7 +114,7 @@ public class ThienDiaData {
 
     public void sort() {
         synchronized (rankings) {
-            rankings.sort((o1, o2) -> (new Integer(o1.getRanked()).compareTo((new Integer(o2.getRanked())))));
+            rankings.sort((o1, o2) -> Integer.compare(o1.getRanked(), o2.getRanked()));
             int i = 1;
             for (Ranking rank : rankings) {
                 rank.setRanked(i++);

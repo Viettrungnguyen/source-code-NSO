@@ -1,0 +1,32 @@
+1/ VPS (TỰ ĐIỀN VÀO)
+IP:  
+USER: 
+PASS: 
+Dùng win2012R2 và chỉnh ngày giờ
+
+2/ DATABASE (TỰ ĐIỀN VÀO)
+IP: 
+NAME: 
+USER: 
+PASS: 
+
+3/ CÀI PORT
+PORT
+80,443,3306,8080,14444,27017,14447
+
+4/ SETUP FILE
+
+a) setup
+- tắt info: C:\laragon\www
+- cài mariadb bằng cách: C:\laragon\bin\mysql (ném mariadb sau khi giải nén vào) 
+
+b) connect
+- cài pass cho tài khoản root
+- import database
+- tạo username 
+- export database
+- connect navicat 
+
+5/ BUILD SRC GAME
+
+6/ MOD PB

@@ -4,7 +4,6 @@ import com.nsoz.clan.Clan;
 import com.nsoz.constants.MapName;
 import com.nsoz.constants.SQLStatement;
 import com.nsoz.db.jdbc.DbManager;
-import com.nsoz.db.mongodb.MongoDbConnection;
 import com.nsoz.effect.*;
 import com.nsoz.event.Event;
 import com.nsoz.event.Ranking;
@@ -109,7 +108,7 @@ public class Server {
 
     public static boolean init() {
         start = false;
-//        MongoDbConnection.connect();
+        // MongoDbConnection.connect();
         Task.arrTaskTemplate = new ArrayList<>();
         sks = new ArrayList<>();
         parts = new ArrayList<>();
@@ -238,7 +237,7 @@ public class Server {
                             }
 
                         } else {
-                            for (i = 0; i < Config.getInstance().getMaxLv()+1; i++) { // max lv 99
+                            for (i = 0; i < Config.getInstance().getMaxLv() + 1; i++) { // max lv 99
                                 exps[i] = ((Long) value.get(i)).longValue();
                             }
                         }
@@ -368,25 +367,21 @@ public class Server {
                 JSONArray jA = (JSONArray) JSONValue.parse(resultSet.getString("info"));
                 effectCharInfo.arrEfInfo = new EffectInfoPaint[jA.size()];
 
-
                 for (int k = 0; k < effectCharInfo.arrEfInfo.length; k++) {
                     JSONObject o = (JSONObject) jA.get(k);
                     effectCharInfo.arrEfInfo[k] = new EffectInfoPaint();
                     try {
                         if (o.get("imgId") != null) {
-                        effectCharInfo.arrEfInfo[k].idImg = ((Long) o.get("imgId")).shortValue();
+                            effectCharInfo.arrEfInfo[k].idImg = ((Long) o.get("imgId")).shortValue();
                         }
                     } catch (NullPointerException nullPointerException) {
-                        if ( o.get("id")  != null) {
-                        effectCharInfo.arrEfInfo[k].idImg = ((Long) o.get("id")).shortValue();
-                    }
+                        if (o.get("id") != null) {
+                            effectCharInfo.arrEfInfo[k].idImg = ((Long) o.get("id")).shortValue();
+                        }
                     }
                     effectCharInfo.arrEfInfo[k].dx = ((Long) o.get("dx")).byteValue();
                     effectCharInfo.arrEfInfo[k].dy = ((Long) o.get("dy")).byteValue();
                 }
-
-
-
 
                 efs.add(effectCharInfo);
             }
@@ -943,24 +938,27 @@ public class Server {
             SpawnBossManager.getInstance().spawn(22, 1, 0, SpawnBossManager.VUNG_DAT_MA_QUY, SpawnBossManager.RANDOM);
             SpawnBossManager.getInstance().spawn(22, 2, 0, SpawnBossManager.VUNG_DAT_MA_QUY, SpawnBossManager.RANDOM);
 
-            SpawnBossManager.getInstance().spawn(12, 0, 0, SpawnBossManager.LANG_TRUYEN_THUYET, SpawnBossManager.RANDOM);
+            SpawnBossManager.getInstance().spawn(12, 0, 0, SpawnBossManager.LANG_TRUYEN_THUYET,
+                    SpawnBossManager.RANDOM);
 
-            SpawnBossManager.getInstance().spawn(19, 0, 0, SpawnBossManager.LANG_TRUYEN_THUYET, SpawnBossManager.RANDOM);
+            SpawnBossManager.getInstance().spawn(19, 0, 0, SpawnBossManager.LANG_TRUYEN_THUYET,
+                    SpawnBossManager.RANDOM);
 
-            SpawnBossManager.getInstance().spawn(22, 0, 0, SpawnBossManager.LANG_TRUYEN_THUYET, SpawnBossManager.RANDOM);
+            SpawnBossManager.getInstance().spawn(22, 0, 0, SpawnBossManager.LANG_TRUYEN_THUYET,
+                    SpawnBossManager.RANDOM);
 
-
-
-//            SpawnBossManager.getInstance().spawn(6, 0, 0, SpawnBossManager.MAP_BOSS_SU_KIEN, SpawnBossManager.ALL);
-//            SpawnBossManager.getInstance().spawn(12, 0, 0, SpawnBossManager.MAP_BOSS_SU_KIEN, SpawnBossManager.ALL);
+            // SpawnBossManager.getInstance().spawn(6, 0, 0,
+            // SpawnBossManager.MAP_BOSS_SU_KIEN, SpawnBossManager.ALL);
+            // SpawnBossManager.getInstance().spawn(12, 0, 0,
+            // SpawnBossManager.MAP_BOSS_SU_KIEN, SpawnBossManager.ALL);
 
             Clan.start();
             War.timer(13, 0, 0, War.TYPE_LEVEL_30_TO_50);
             War.timer(16, 0, 0, War.TYPE_ALL_LEVEL);
             War.timer(19, 0, 0, War.TYPE_LEVEL_70_TO_90);
-//            AutoMaintenance.maintenance(0, 0, 0);
-//            Thread t = new Thread(new AutoSaveData());
-//            t.start();
+            // AutoMaintenance.maintenance(0, 0, 0);
+            // Thread t = new Thread(new AutoSaveData());
+            // t.start();
             int port = Config.getInstance().getPort();
             Log.info("Start socket post=" + port);
             server = new ServerSocket(port);

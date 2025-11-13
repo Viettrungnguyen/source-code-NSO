@@ -57,8 +57,8 @@ public class ProgressBar {
 
     public void render() {
         if (textBarLength > 0) {
-            String spaces = StringUtils.repeat(' ', textBarLength) + "\r";
-            //System.out.print(spaces);
+            // String spaces = StringUtils.repeat(' ', textBarLength) + "\r";
+            // System.out.print(spaces);
         }
         int currentBlock = (int) (value / maxRange * width);
         char symbol = getSymbol();
@@ -67,9 +67,9 @@ public class ProgressBar {
         String text = String.format("%s [%s] [%s%s] %.0f/%.0f %s", this.name, symbol, filledBlock, remainBlock, value,
                 maxRange, this.extraMessge == null ? "" : this.extraMessge);
         if (flag == 0) {
-            //System.out.print("\r");
+            // System.out.print("\r");
         } else {
-            //System.out.print("\n");
+            // System.out.print("\n");
         }
         textBarLength = text.length();
 

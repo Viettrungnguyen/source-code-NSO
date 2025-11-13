@@ -6,7 +6,7 @@
 package com.nsoz.server;
 
 import com.nsoz.clan.Clan;
-import com.nsoz.constants.ConstTime;
+// import com.nsoz.constants.ConstTime;
 import com.nsoz.db.jdbc.DbManager;
 import com.nsoz.util.Log;
 import com.nsoz.util.NinjaUtils;
@@ -25,25 +25,28 @@ import java.util.logging.Logger;
 public class Ranked implements Runnable {
 
     // tính bxh top
-    public static final String[] NAME = {"Top Đại gia", "Top Cao Thủ", "Top Gia tộc", "Top Hang động", "Top Nạp", "Top VXMM", "Top Boss"};
+    public static final String[] NAME = { "Top Đại gia", "Top Cao Thủ", "Top Gia tộc", "Top Hang động", "Top Nạp",
+            "Top VXMM", "Top Boss" };
 
-    public static final String[] RANKED_NAME = {"%d. %s có %s yên", "%d. %s trình độ cấp %d vào ngày %s",
-            "%d. Gia tộc %s có trình độ cấp %d do %s làm tộc trưởng, thành viên %d/%d", "%d. %s nhận được %s rương", "%d. %s", "%d. %s có %s điểm", "%d. %s có %s điểm"};
+    public static final String[] RANKED_NAME = { "%d. %s có %s yên", "%d. %s trình độ cấp %d vào ngày %s",
+            "%d. Gia tộc %s có trình độ cấp %d do %s làm tộc trưởng, thành viên %d/%d", "%d. %s nhận được %s rương",
+            "%d. %s", "%d. %s có %s điểm", "%d. %s có %s điểm" };
 
-    public static final Vector[] RANKED = new Vector[7];
+    @SuppressWarnings("unchecked")
+    public static final Vector<String>[] RANKED = new Vector[7];
 
     // load bxh
     public static void init() {
         refresh();
-//        TimerTask timerTask = new TimerTask() {
-//            @Override
-//            public void run() {
-//
-//            }
-//        };
-//        long delay = 10000; // 10s
-//        Timer timer = new Timer("Ranked");
-//        timer.schedule(timerTask, 0, delay);
+        // TimerTask timerTask = new TimerTask() {
+        // @Override
+        // public void run() {
+        //
+        // }
+        // };
+        // long delay = 10000; // 10s
+        // Timer timer = new Timer("Ranked");
+        // timer.schedule(timerTask, 0, delay);
     }
 
     public static void refresh() {
@@ -82,13 +85,17 @@ public class Ranked implements Runnable {
         try {
             Vector<String> ranked = new Vector<>();
             Connection conn = DbManager.getInstance().getConnection(DbManager.SERVER);
-            String query = "SELECT `name`, CAST(JSON_EXTRACT(data, \"$.exp\") AS SIGNED) AS `exp`, CAST(JSON_EXTRACT(data, \"$.levelUpTime\") AS SIGNED) AS `levelUpTime`\n" +
+            String query = "SELECT `name`, CAST(JSON_EXTRACT(data, \"$.exp\") AS SIGNED) AS `exp`, CAST(JSON_EXTRACT(data, \"$.levelUpTime\") AS SIGNED) AS `levelUpTime`\n"
+                    +
                     "FROM players\n" +
                     "WHERE `server_id` = ?\n" +
                     "ORDER BY `exp` DESC, `levelUpTime` ASC\n" +
                     "LIMIT 10;";
-//            PreparedStatement stmt = conn.prepareStatement(
-//                    "SELECT `name`, CAST(JSON_EXTRACT(data, \"$.exp\") AS INT) AS `exp`, CAST(JSON_EXTRACT(data, \"$.levelUpTime\") AS INT) AS `levelUpTime` FROM players where `server_id` = ? ORDER BY `exp` DESC, `levelUpTime` ASC LIMIT 10;");
+            // PreparedStatement stmt = conn.prepareStatement(
+            // "SELECT `name`, CAST(JSON_EXTRACT(data, \"$.exp\") AS INT) AS `exp`,
+            // CAST(JSON_EXTRACT(data, \"$.levelUpTime\") AS INT) AS `levelUpTime` FROM
+            // players where `server_id` = ? ORDER BY `exp` DESC, `levelUpTime` ASC LIMIT
+            // 10;");
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, Config.getInstance().getServerID());
             ResultSet res = stmt.executeQuery();
@@ -122,7 +129,8 @@ public class Ranked implements Runnable {
             Vector<String> ranked = new Vector<>();
             Connection conn = DbManager.getInstance().getConnection(DbManager.SERVER);
             PreparedStatement stmt = conn
-                    .prepareStatement("SELECT `id` FROM `clan` WHERE `level` > 1 AND `server_id` = ? ORDER BY `level` DESC LIMIT 10;");
+                    .prepareStatement(
+                            "SELECT `id` FROM `clan` WHERE `level` > 1 AND `server_id` = ? ORDER BY `level` DESC LIMIT 10;");
             stmt.setInt(1, Config.getInstance().getServerID());
             ResultSet res = stmt.executeQuery();
             int i = 1;
@@ -165,6 +173,7 @@ public class Ranked implements Runnable {
             Log.error("init top hang dong", ex);
         }
     }
+
     public static void initTopDauTu() { // bxh nạp
         try {
             Vector<String> ranked = new Vector<>();
@@ -175,7 +184,7 @@ public class Ranked implements Runnable {
                             "JOIN users ON players.user_id = users.id\n" +
                             "ORDER BY users.total DESC\n" +
                             "LIMIT 10;");
-//            stmt.setInt(1, Config.getInstance().getServerID());
+            // stmt.setInt(1, Config.getInstance().getServerID());
             ResultSet res = stmt.executeQuery();
             int i = 1;
             while (res.next()) {
@@ -190,6 +199,7 @@ public class Ranked implements Runnable {
             Log.error("top nạp", ex);
         }
     }
+
     // bxh vxmm
     private static void initTopVXMM() {
         try {
@@ -235,22 +245,20 @@ public class Ranked implements Runnable {
         }
     }
 
-
-
     private static void order(List<CaoThu> ranks) {
 
-        Collections.sort(ranks, new Comparator() {
+        Collections.sort(ranks, new Comparator<CaoThu>() {
 
-            public int compare(Object o1, Object o2) {
+            public int compare(CaoThu o1, CaoThu o2) {
 
-                Integer level1 = ((CaoThu) o1).level;
-                Integer level2 = ((CaoThu) o2).level;
+                Integer level1 = o1.level;
+                Integer level2 = o2.level;
                 int sComp = level2.compareTo(level1);
                 if (sComp != 0) {
                     return sComp;
                 }
-                Long x1 = ((CaoThu) o1).time;
-                Long x2 = ((CaoThu) o2).time;
+                Long x1 = o1.time;
+                Long x2 = o2.time;
                 return x1.compareTo(x2);
             }
         });
@@ -262,12 +270,13 @@ public class Ranked implements Runnable {
             try {
                 Thread.sleep(GameData.DELAY_REFESH_RANK);
                 refresh();
-//                System.out.println("refresh rank");
+                // System.out.println("refresh rank");
             } catch (InterruptedException ex) {
                 Logger.getLogger(AutoSaveData.class.getName()).log(Level.SEVERE, null, ex);
             }
 
-        }    }
+        }
+    }
 }
 
 class CaoThu {

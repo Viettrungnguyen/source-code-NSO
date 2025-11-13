@@ -23,6 +23,7 @@ public class Skill {
     public long lastTimeUseThisSkill;
     public SkillTemplate template;
 
+    @SuppressWarnings("unchecked")
     public JSONObject toJSONObject() {
         JSONObject obj = new JSONObject();
         obj.put("id", this.template.id);
